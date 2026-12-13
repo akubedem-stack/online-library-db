@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  postgresdb:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: library_user
+      POSTGRES_PASSWORD: "123"
+      POSTGRES_DB: library_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  app:
+    build: ./library-app
+    restart: always
+    ports:
+      - "8081:8080"
+    environment:
+      - DB_HOST=postgresdb
+      - DB_USER=library_user
+      - DB_PASSWORD=123
+      - DB_NAME=library_db
+      - DB_PORT=5432
+      - PORT=8080
+    depends_on:
+      - postgresdb
+
+volumes:
+  db_data:
