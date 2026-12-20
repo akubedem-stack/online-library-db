@@ -1,6 +1,6 @@
 # Online Library APP
 
-Учебный проект, демонстрирующий взаимодействие web-приложения и БД PostgreSQL с использованием ORM Sequelize. Проект реализует базу данных онлайн-библиотеки и REST API для управления книгами, авторами, читателями, выдачами и платежами.
+Учебный проект по дисциплине "Базы данных". Система учёта выдачи электронных книг читателям.
 
 ## Название и описание проекта
 
@@ -12,13 +12,45 @@ Online Library APP — backend-приложение для онлайн-библ
 * оформлять выдачи (заявки) и платежи;
 * управлять прайс-листами и читателями.
 
-Проект решает задачу централизованного учёта электронных книг, читателей и выдач, и может служить основой для полноценной библиотечной системы.
+Проект решает задачу централизованного учёта электронных книг, читателей и выдач.
 
 ## Инструкции по установке
 
-Требования: Node.js 20+, Docker и Docker Compose.
-
 1. Клонируйте репозиторий:
-   ```bash
-   git clone https://github.com/akubedem-stack/online-library-db.git
-   cd online-library-project
+git clone https://github.com/akubedem-stack/online-library-db.git
+cd online-library-project
+
+2. Установите зависимости:
+npm install
+
+3. Запустите приложение через Docker Compose:
+docker compose up -d --build
+
+Приложение будет доступно по адресу http://localhost:8081
+
+## Использование
+
+| Метод | URL | Описание |
+|-------|-----|----------|
+| POST | /api/books | создать книгу |
+| GET | /api/books | список книг |
+| GET | /api/books/:id | книга по id |
+| PUT | /api/books/:id | обновить книгу |
+| DELETE | /api/books/:id | удалить книгу |
+| GET | /api/books/:id/sectionname | название раздела книги |
+
+Интерактивная документация API (Swagger UI): http://localhost:8081/api-docs
+
+## Контактная информация
+
+* Автор: Якуб Эдем
+* Группа: И-1-25
+* GitHub: https://github.com/akubedem-stack
+
+## Благодарности
+
+* Express
+* Sequelize
+* PostgreSQL
+* Swagger UI Express
+* Swagger JSDoc
